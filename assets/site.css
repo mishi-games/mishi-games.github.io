@@ -1,0 +1,225 @@
+/* Mishi Games 官方網站樣式：純 CSS、系統字型、無外部資源 */
+:root {
+  --sand: #E8D2AB;
+  --cream: #FFF4DF;
+  --orange: #FFB447;
+  --brown: #59391F;
+  --sea: #81B8D4;
+  --link: #1D5878;
+  --line: #D9BE8F;
+  --card: #FFFAF0;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { color: var(--brown); }
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: var(--brown);
+  color: var(--cream);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 8px 8px;
+  z-index: 10;
+}
+.skip:focus { top: 0; color: var(--cream); }
+
+.wrap { width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+.narrow { max-width: 46rem; }
+
+/* 頁首 */
+.site-header { background: var(--sand); border-bottom: 3px solid var(--line); }
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--brown);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.brand svg { width: 1.7rem; height: 1.7rem; flex: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; }
+.site-nav a {
+  color: var(--brown);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+}
+.site-nav a:hover { background: var(--cream); }
+.site-nav a[aria-current="page"] { background: var(--cream); box-shadow: inset 0 -3px 0 var(--orange); }
+
+/* 麵包屑與語言切換 */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  padding-top: 0.8rem;
+}
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; margin: 0; padding: 0; }
+.crumbs li + li::before { content: "›"; margin-right: 0.4rem; }
+.crumbs a, .lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 0.2rem; }
+.crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
+.lang { font-weight: 600; }
+
+main { padding: 1.2rem 0 3rem; }
+
+h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.25; margin: 0.6rem 0 0.8rem; }
+h2 { font-size: clamp(1.25rem, 3.6vw, 1.55rem); line-height: 1.35; margin: 2.2rem 0 0.6rem; padding-bottom: 0.25rem; border-bottom: 2px solid var(--line); }
+h3 { font-size: 1.12rem; margin: 1.5rem 0 0.4rem; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+li { margin-bottom: 0.35rem; }
+
+.lead { font-size: 1.15rem; }
+.meta { font-size: 0.95rem; }
+
+.tag {
+  display: inline-block;
+  background: var(--sea);
+  color: #20323D;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+}
+.card > :last-child { margin-bottom: 0; }
+
+.note {
+  background: #FFE9BF;
+  border-left: 6px solid var(--orange);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+.note > :last-child { margin-bottom: 0; }
+
+.btn {
+  display: inline-block;
+  text-align: center;
+  padding: 0.7rem 1.3rem;
+  background: var(--orange);
+  color: var(--brown);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--brown);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--brown);
+}
+.btn:hover { background: #FFC56E; color: var(--brown); }
+.btn.plain { background: var(--cream); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1rem 0; }
+
+/* 首頁主視覺與遊戲卡片 */
+.hero { background: linear-gradient(#BFE0EF, var(--cream)); padding: 2rem 0 1.5rem; }
+.hero h1 { margin-top: 0; }
+
+.game-card { display: grid; gap: 1.2rem; grid-template-columns: 1fr; align-items: center; }
+.game-card img { border-radius: 14px; border: 2px solid var(--line); width: 100%; max-width: 22rem; margin: 0 auto; }
+@media (min-width: 44rem) {
+  .game-card { grid-template-columns: 16rem 1fr; }
+}
+
+.game-hero { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; }
+.game-hero img { border-radius: 18px; border: 3px solid var(--brown); width: 100%; max-width: 24rem; margin: 0 auto; }
+@media (min-width: 48rem) {
+  .game-hero { grid-template-columns: 1fr 22rem; }
+}
+
+.shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: 1rem 0; padding: 0; list-style: none; }
+.shots li { margin: 0; }
+.shots figure { margin: 0; }
+.shots img { border-radius: 12px; border: 2px solid var(--line); width: 100%; }
+.shots figcaption { font-size: 0.95rem; margin-top: 0.4rem; }
+.shots .wide { grid-column: 1 / -1; max-width: 40rem; }
+
+.links { list-style: none; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.links li { margin: 0; }
+.links a {
+  display: block;
+  height: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  color: var(--brown);
+  font-weight: 600;
+  text-decoration: none;
+}
+.links a:hover { border-color: var(--brown); }
+
+/* 表格（政策頁的資料一覽） */
+.table-scroll { overflow-x: auto; margin: 1rem 0; border: 2px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.97rem; }
+th:first-child, td:first-child { width: 42%; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+th { background: var(--sand); }
+tr:last-child td { border-bottom: 0; }
+
+hr { border: 0; border-top: 2px dashed var(--line); margin: 2.5rem 0; }
+
+.site-footer { background: var(--sand); border-top: 3px solid var(--line); padding: 1.3rem 0 1.8rem; font-size: 0.95rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin-bottom: 0.5rem; }
+.site-footer a { color: var(--brown); display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 0; }
+.site-footer p { margin: 0.2rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media print {
+  .site-header, .site-footer, .crumbs, .skip { display: none; }
+  body { background: #fff; }
+}
