@@ -1,2 +1,2 @@
-# mishi-games.github.io
-Official website of Mishi Games.
+# mishishi-games.github.io
+Official website of Mishishi Games.
